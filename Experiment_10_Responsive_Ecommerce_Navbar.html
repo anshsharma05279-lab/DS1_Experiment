@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive E-commerce Navbar</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial; }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #222;
+            padding: 15px 5%;
+            color: white;
+        }
+        .logo { font-size: 24px; font-weight: bold; }
+        .menu { display: flex; gap: 20px; }
+        .menu a { color: white; text-decoration: none; }
+        .actions button { padding: 8px 12px; }
+        .menu-toggle { display: none; }
+
+        @media (max-width: 700px) {
+            .navbar { flex-wrap: wrap; }
+            .menu-toggle {
+                display: block;
+                color: white;
+                background: #444;
+                border: 0;
+                padding: 8px 12px;
+                font-size: 20px;
+            }
+            .menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-top: 15px;
+            }
+            /* Show menu when checkbox is selected */
+            #menu-check:checked ~ .menu { display: flex; }
+            .actions { width: 100%; padding-top: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">ShopEasy</div>
+        <input type="checkbox" id="menu-check" class="menu-toggle">
+        <label for="menu-check" class="menu-toggle">☰</label>
+        <div class="menu">
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">Offers</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="actions">
+            <button>Cart</button>
+            <button>Login</button>
+        </div>
+    </nav>
+    <h1 align="center">Welcome to ShopEasy</h1>
+    <p align="center">Explore our latest products and offers.</p>
+</body>
+</html>
